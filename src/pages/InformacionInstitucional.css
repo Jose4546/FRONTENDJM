@@ -1,0 +1,270 @@
+/* ============================================================
+   INFORMACIÓN INSTITUCIONAL — Página Pública
+   Paleta: rosa principal del proyecto + acentos cálidos
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --ii-pink:       #F93B9A;
+  --ii-pink-light: #fde8f4;
+  --ii-pink-dark:  #d42f83;
+  --ii-accent:     #ff6b35;
+  --ii-text:       #1a1a2e;
+  --ii-muted:      #6b7280;
+  --ii-surface:    #ffffff;
+  --ii-bg:         #fef9fc;
+  --ii-radius:     16px;
+  --ii-shadow:     0 4px 24px rgba(249,59,154,0.10);
+}
+
+/* ─── Reset base ──── */
+.ii-page { font-family: 'Nunito', sans-serif; background: var(--ii-bg); color: var(--ii-text); min-height: 100vh; }
+
+/* ─── Loading / Error ─── */
+.ii-loading {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem; color: var(--ii-muted); font-size: 1rem;
+}
+.ii-spinner {
+  width: 40px; height: 40px;
+  border: 4px solid #fce7f3; border-top-color: var(--ii-pink);
+  border-radius: 50%; animation: ii-spin 0.8s linear infinite;
+}
+@keyframes ii-spin { to { transform: rotate(360deg); } }
+.ii-error-page {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1.5rem;
+  padding: 2rem; text-align: center; color: var(--ii-muted);
+}
+.ii-error-page button {
+  background: var(--ii-pink); color: white; border: none;
+  border-radius: 999px; padding: 0.6rem 1.6rem; font-weight: 700;
+  cursor: pointer; font-size: 0.9rem;
+}
+
+/* ─── Navbar ─── */
+.ii-nav {
+  background: white;
+  box-shadow: 0 2px 12px rgba(249,59,154,0.10);
+  position: sticky; top: 0; z-index: 100;
+}
+.ii-nav__inner {
+  max-width: 1280px; margin: 0 auto; padding: 0.9rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ii-nav__logo { cursor: pointer; }
+.ii-nav__logo img { height: 56px; width: auto; }
+.ii-nav__links {
+  display: flex; align-items: center; gap: 2rem;
+  font-size: 0.88rem; font-weight: 600;
+}
+.ii-nav__links span {
+  cursor: pointer; color: #6b7280; transition: color 0.2s;
+}
+.ii-nav__links span:hover { color: var(--ii-pink); }
+.ii-nav__active { color: var(--ii-pink) !important; }
+.ii-nav__btn {
+  background: var(--ii-pink); color: white; border: none;
+  border-radius: 999px; padding: 0.45rem 1.2rem;
+  font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.ii-nav__btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ─── Hero ─── */
+.ii-hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #F93B9A 0%, #ff6b35 60%, #f59e0b 100%);
+  padding: 6rem 2rem 5rem;
+  text-align: center; color: white;
+}
+.ii-hero__bg {
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  pointer-events: none;
+}
+.ii-hero__content { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+.ii-hero__badge {
+  display: inline-block; background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 999px; padding: 0.3rem 1rem;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; margin-bottom: 1.2rem;
+}
+.ii-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700; line-height: 1.15; margin: 0 0 0.75rem;
+}
+.ii-hero__slogan {
+  font-size: clamp(1rem, 2vw, 1.2rem); opacity: 0.9;
+  font-style: italic; margin: 0 0 1.5rem;
+}
+.ii-hero__meta {
+  display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  font-size: 0.88rem; font-weight: 600; opacity: 0.9;
+}
+.ii-hero__wave {
+  position: absolute; bottom: -1px; left: 0; right: 0; height: 80px;
+}
+.ii-hero__wave svg { width: 100%; height: 100%; display: block; }
+
+/* ─── Main ─── */
+.ii-main {
+  max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 2rem;
+  display: flex; flex-direction: column; gap: 3rem;
+}
+
+/* ─── Section header ─── */
+.ii-section__label {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ii-pink); margin-bottom: 1.5rem;
+}
+.ii-label-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ii-pink); flex-shrink: 0;
+}
+
+/* ─── Historia ─── */
+.ii-historia__grid {
+  display: grid; grid-template-columns: auto 1fr; gap: 2rem;
+  align-items: start;
+  background: white; border-radius: var(--ii-radius);
+  padding: 2rem; box-shadow: var(--ii-shadow);
+  border-left: 4px solid var(--ii-pink);
+}
+.ii-historia__icon { font-size: 3rem; line-height: 1; padding-top: 0.25rem; }
+.ii-historia__text p {
+  margin: 0 0 0.75rem; line-height: 1.8; color: #374151; font-size: 0.95rem;
+}
+.ii-historia__text p:last-child { margin-bottom: 0; }
+
+/* ─── Misión / Visión ─── */
+.ii-mv__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 640px) { .ii-mv__grid { grid-template-columns: 1fr; } }
+.ii-mv__card {
+  border-radius: var(--ii-radius); padding: 2rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.ii-mv__card--mision {
+  background: linear-gradient(135deg, #fde8f4, #fce7f3);
+  border: 2px solid #f9a8d4;
+}
+.ii-mv__card--vision {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 2px solid #93c5fd;
+}
+.ii-mv__icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.ii-mv__card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700; margin: 0 0 0.75rem; color: var(--ii-text);
+}
+.ii-mv__card p { font-size: 0.92rem; line-height: 1.75; color: #4b5563; margin: 0; }
+
+/* ─── Valores ─── */
+.ii-section--valores .ii-section__label { margin-bottom: 1.25rem; }
+.ii-valores__grid {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+}
+.ii-valor__chip {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: white; border: 2px solid var(--ii-pink-light);
+  border-radius: 999px; padding: 0.5rem 1.1rem;
+  font-weight: 700; font-size: 0.88rem; color: var(--ii-text);
+  box-shadow: 0 2px 8px rgba(249,59,154,0.08);
+  transition: all 0.2s;
+}
+.ii-valor__chip:hover { border-color: var(--ii-pink); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(249,59,154,0.15); }
+.ii-valor__icon { font-size: 1.1rem; }
+
+/* ─── Contacto ─── */
+.ii-contacto__grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+}
+.ii-contacto__card {
+  display: flex; align-items: center; gap: 1rem;
+  background: white; border-radius: var(--ii-radius);
+  padding: 1.25rem 1.4rem; box-shadow: var(--ii-shadow);
+  text-decoration: none; color: var(--ii-text);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid #f3f4f6;
+}
+.ii-contacto__card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(249,59,154,0.14); }
+.ii-contacto__icon { font-size: 1.6rem; flex-shrink: 0; }
+.ii-contacto__card div { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.ii-contacto__card strong { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ii-pink); font-weight: 800; }
+.ii-contacto__card span { font-size: 0.9rem; font-weight: 600; color: #374151; word-break: break-word; }
+
+/* ─── Redes ─── */
+.ii-redes__grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+.ii-red__card {
+  display: flex; align-items: center; gap: 0.6rem;
+  border-radius: 12px; padding: 0.75rem 1.5rem;
+  font-weight: 700; font-size: 0.9rem;
+  text-decoration: none; transition: all 0.2s; color: white;
+}
+.ii-red__card:hover { transform: translateY(-2px); opacity: 0.9; }
+.ii-red__card--fb { background: #1877f2; }
+.ii-red__card--ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.ii-red__card--wa { background: #25D366; }
+.ii-red__icon { font-size: 1.3rem; }
+
+/* ─── CTA ─── */
+.ii-cta {
+  background: linear-gradient(135deg, var(--ii-pink) 0%, #ff6b35 100%);
+  border-radius: var(--ii-radius); padding: 3rem 2rem;
+  text-align: center; color: white;
+}
+.ii-cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 0.5rem;
+}
+.ii-cta p { font-size: 1rem; opacity: 0.9; margin: 0 0 2rem; }
+.ii-cta__btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.ii-cta__primary {
+  background: white; color: var(--ii-pink); border: none;
+  border-radius: 999px; padding: 0.7rem 1.8rem;
+  font-weight: 800; font-size: 0.95rem; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.ii-cta__primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+.ii-cta__secondary {
+  background: transparent; color: white;
+  border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 999px; padding: 0.7rem 1.8rem;
+  font-weight: 700; font-size: 0.95rem; cursor: pointer;
+  transition: all 0.2s;
+}
+.ii-cta__secondary:hover { background: rgba(255,255,255,0.15); }
+
+/* ─── Footer ─── */
+.ii-footer {
+  background: var(--ii-text); color: #d1d5db; padding: 2.5rem 2rem 1.5rem;
+}
+.ii-footer__inner {
+  max-width: 960px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 1.5rem; padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.ii-footer__inner strong { font-size: 1rem; color: white; display: block; margin-bottom: 0.25rem; }
+.ii-footer__inner p { margin: 0; font-size: 0.85rem; }
+.ii-footer__links { display: flex; gap: 1.5rem; }
+.ii-footer__links span { cursor: pointer; font-size: 0.88rem; transition: color 0.2s; }
+.ii-footer__links span:hover { color: var(--ii-pink); }
+.ii-footer__bottom { max-width: 960px; margin: 1.25rem auto 0; }
+.ii-footer__bottom p { font-size: 0.8rem; opacity: 0.6; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .ii-nav__links { display: none; }
+  .ii-historia__grid { grid-template-columns: 1fr; }
+  .ii-historia__icon { display: none; }
+  .ii-footer__inner { flex-direction: column; }
+}

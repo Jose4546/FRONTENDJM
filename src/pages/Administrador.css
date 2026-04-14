@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.admin-body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9fafb;
+  color: #333;
+}
+
+.admin-header {
+  background: linear-gradient(to right, #db2777, #be185d);
+  color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-circle {
+  width: 3rem;
+  height: 3rem;
+  background-color: #facc15;
+  color: #be185d;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.header-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.header-subtitle {
+  font-size: 0.85rem;
+  color: #ffddee;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.header-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.user-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #22d3ee;
+  border-radius: 50%;
+}
+
+.admin-container {
+  display: flex;
+}
+
+.sidebar {
+  width: 16rem;
+  background: white;
+  height: 100vh;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #555;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.sidebar a:hover {
+  background-color: #f3f4f6;
+}
+
+.sidebar a.active {
+  background-color: #fce7f3;
+  color: #db2777;
+  font-weight: 600;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+}
+
+.section-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.section-header p {
+  color: #6b7280;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.card {
+  color: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card.pink {
+  background: linear-gradient(to bottom right, #ec4899, #db2777);
+}
+
+.card.cyan {
+  background: linear-gradient(to bottom right, #06b6d4, #0891b2);
+}
+
+.card.yellow {
+  background: linear-gradient(to bottom right, #f59e0b, #f97316);
+}
+
+.card.purple {
+  background: linear-gradient(to bottom right, #8b5cf6, #7c3aed);
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.data-box {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.data-box h3 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.item {
+  background: #f9fafb;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.item span {
+  font-weight: 600;
+  display: block;
+}
+
+.item p {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* ========================================
+   ESTILOS ADICIONALES PARA ADMINISTRADOR
+   Agrega esto al FINAL de tu Administrador.css
+   ======================================== */
+
+/* Botón de Cerrar Sesión */
+.logout-button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12px;
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.logout-button:active {
+  transform: scale(0.95);
+}
+
+.logout-button .icon {
+  width: 20px;
+  height: 20px;
+}
